@@ -1,0 +1,33 @@
+version: 0.0.1
+type: plugin
+author: bltang66
+name: sparkmaas
+repo: https://github.com/bltang66/dify-sparkmaas
+contact: blsong@iflytek.com
+label:
+  en_US: Spark MaaS
+  zh_Hans: 星火 MaaS
+description:
+  en_US: Spark X2.6 and X2.6-4B with thinking controls and tool calling.
+  zh_Hans: 接入星火 X2.6 和 X2.6-4B，支持思考模式与工具调用。
+icon: icon.svg
+created_at: '2026-12-10T00:00:00+08:00'
+privacy: PRIVACY.md
+network:
+  domains:
+    - maas-api.cn-huabei-1.xf-yun.com
+tags:
+  - agent
+resource:
+  memory: 268435456
+  permission: {}
+plugins:
+  models:
+    - provider/sparkmaas.yaml
+meta:
+  version: 0.0.1
+  arch: [amd64, arm64]
+  runner:
+    language: python
+    version: '3.12'
+    entrypoint: main

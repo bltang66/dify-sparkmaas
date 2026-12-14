@@ -1,0 +1,39 @@
+provider: sparkmaas
+label:
+  en_US: Spark MaaS
+  zh_Hans: 星火 MaaS
+description:
+  en_US: Text models on the iFLYTEK Spark MaaS API.
+  zh_Hans: 讯飞星火 MaaS 文本模型。
+icon_small:
+  en_US: icon.svg
+icon_large:
+  en_US: icon.svg
+background: '#EBF2FF'
+supported_model_types: [llm]
+configurate_methods: [predefined-model]
+provider_credential_schema:
+  credential_form_schemas:
+    - variable: api_key
+      label:
+        en_US: MaaS API Key
+        zh_Hans: MaaS API Key
+      type: secret-input
+      required: true
+      placeholder:
+        en_US: Enter your Spark MaaS API key
+        zh_Hans: 输入星火 MaaS API Key
+help:
+  title:
+    en_US: Get a Spark MaaS API key
+    zh_Hans: 获取星火 MaaS API Key
+  url:
+    en_US: https://maas.xfyun.cn
+models:
+  llm:
+    predefined: [models/llm/*.yaml]
+    position: models/llm/_position.yaml
+extra:
+  python:
+    provider_source: provider/sparkmaas.py
+    model_sources: [models/llm/llm.py]

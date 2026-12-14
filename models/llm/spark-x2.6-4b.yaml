@@ -1,0 +1,29 @@
+model: spark-x2.6-4b
+label:
+  en_US: Spark X2.6-4B
+  zh_Hans: 星火 X2.6-4B
+model_type: llm
+features: [agent-thought, tool-call, multi-tool-call, stream-tool-call]
+model_properties:
+  mode: chat
+  context_size: 1024000
+parameter_rules:
+  - name: max_tokens
+    use_template: max_tokens
+    type: int
+    min: 1
+    max: null
+    default: 8192
+    help:
+      en_US: Total output budget including reasoning. Sent as max_completion_tokens. The service enforces model limits.
+      zh_Hans: 含推理的总输出预算，以 max_completion_tokens 发送。具体上限由服务端处理。
+  - name: thinking
+    label:
+      en_US: Thinking mode
+      zh_Hans: 思考模式
+    type: string
+    default: enabled
+    options: [enabled, disabled, auto]
+    help:
+      en_US: Enabled by default. Disable for short answers with a small output budget.
+      zh_Hans: 默认开启；小预算简短回答可关闭思考。
